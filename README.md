@@ -42,6 +42,8 @@ npm start
 
 O servidor fica em `http://localhost:3021`, ou na porta definida em `PORT`.
 
+`GET /healthz` responde `{"ok":true}` sem consultar a API. A página inicial devolve o HTML de imediato; os indicadores carregam a seguir.
+
 Variáveis:
 
 - `API_BASE_URL` — URL da API. Por omissão, `https://api.apiaberta.pt`
