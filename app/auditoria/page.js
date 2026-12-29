@@ -1,4 +1,5 @@
 import CopyMission from "@/components/CopyMission.js";
+import SubmissionForm from "@/components/SubmissionForm.js";
 import { parseObservatoryFilters, buildAnomalyFeed } from "@/lib/observatory.js";
 import { buildSignalMission } from "@/lib/missions.js";
 import { loadObservatorySample } from "@/lib/queries.js";
@@ -26,7 +27,7 @@ export default async function AuditPage() {
             <header>
                 <h1 className="text-4xl font-semibold" style={{ fontFamily: "var(--font-display), Newsreader, serif" }}>Auditoria</h1>
                 <p className="muted mt-2 max-w-2xl">
-                    Missões geradas a partir de sinais reais da janela recente. Copia o texto para a IA que usas. A submissão da análise fica para a fase seguinte.
+                    Missões geradas a partir de sinais reais da janela recente. Copia o texto para a IA que usas. Depois podes submeter a análise como sinal a verificar.
                 </p>
             </header>
             {error ? <p className="card p-4">{error}</p> : null}
@@ -45,7 +46,10 @@ export default async function AuditPage() {
                     <CopyMission text={buildSignalMission(signal)} id={`missao-${signal.id}`} />
                 </article>
             ))}
-            <p className="coverage">Submeter análise: em breve (contas com email + passkey).</p>
+            <section className="card p-5">
+                <h2 className="mb-3 text-lg font-semibold">Submeter uma análise</h2>
+                <SubmissionForm defaults={{ type: "analise" }} />
+            </section>
         </div>
     );
 }

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     cacheComponents: true,
-    serverExternalPackages: ["@modelcontextprotocol/sdk"],
+    serverExternalPackages: ["@modelcontextprotocol/sdk", "mongodb", "nodemailer", "@simplewebauthn/server"],
     partialPrefetching: true,
     turbopack: {
         rules: {

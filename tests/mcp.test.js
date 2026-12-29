@@ -13,6 +13,10 @@ describe("MCP só de leitura", () => {
             "missoes",
             "fundos_europeus",
             "fontes",
+            "submeter_analise",
+            "submeter_ligacao",
+            "votar",
+            "listar_minhas_submissoes",
         ]);
     });
 

@@ -45,7 +45,7 @@ async function ContractSecondary({ contract, lookup }) {
             <section className="card p-5">
                 <h2 className="text-lg font-semibold">Auditar com IA</h2>
                 <p className="muted mt-2 mb-4 text-sm">
-                    Copia a missão e cola-a na IA que usas. Este portal não envia nada para nenhum modelo. A submissão de resultados fica para uma fase seguinte.
+                    Copia a missão e cola-a na IA que usas. Este portal não envia nada para nenhum modelo. A análise pode ser submetida em Contribuições, com a fonte oficial.
                 </p>
                 <CopyMission text={mission} />
             </section>

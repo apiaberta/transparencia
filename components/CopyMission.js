@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 export default function CopyMission({ text, id = "missao-ia" }) {
@@ -31,7 +32,7 @@ export default function CopyMission({ text, id = "missao-ia" }) {
                 <button type="button" className="btn btn-primary" onClick={copy}>
                     {copied ? "Missão copiada" : "Copiar missão"}
                 </button>
-                <p className="muted text-sm">Submeter análise: em breve (contas com email + passkey).</p>
+                <Link className="text-sm underline" href="/contribuicoes">Submeter análise</Link>
             </div>
         </div>
     );

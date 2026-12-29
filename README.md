@@ -9,10 +9,9 @@ Observatório e auditoria de contratos públicos portugueses. O site cruza entid
 - Ficha de entidade adjudicante e ficha de empresa, com cruzamento de contratos, concentração e fundos europeus
 - Ficha de contrato, com link para o BASE
 - Auditoria: missões geradas a partir de sinais reais, com texto pronto a copiar para uma IA
-- Página Para IAs, `/llms.txt`, skills em `/skills` e servidor MCP só de leitura em `/mcp`
+- Contas com email confirmado e passkey, submissões, votos, correções, reputação e moderação
+- Página Para IAs, `/llms.txt`, skills em `/skills` e servidor MCP em `/mcp`
 - Página de metodologia e página de dados abertos
-
-A submissão de análises, contas e votos fica para a fase seguinte.
 
 ## Dados
 
@@ -25,7 +24,9 @@ Endpoints usados:
 - `GET /v1/base/contracts/search`
 - `GET /v1/base/contracts/lookup/:id`
 
-Não há endpoints de agregação de valor, rankings ou séries mensais do universo completo. Os totais nacionais usam os filtros de ano, distrito e tipo. Os valores, rankings e a evolução mensal da página inicial usam uma amostra dos contratos mais recentes, com o período indicado no ecrã. As fichas de NIF pedem os contratos desse NIF. O bloco de fundos europeus mostra «Em breve» enquanto `/v1/fundos-eu` não responder. Nada é escrito numa base de dados. Os contratos não são copiados para esta aplicação.
+Não há endpoints de agregação de valor, rankings ou séries mensais do universo completo. Os totais nacionais usam os filtros de ano, distrito e tipo. Os valores, rankings e a evolução mensal da página inicial usam uma amostra dos contratos mais recentes, com o período indicado no ecrã. As fichas de NIF pedem os contratos desse NIF. O bloco de fundos europeus mostra «Em breve» enquanto `/v1/fundos-eu` não responder.
+
+A base MongoDB desta aplicação guarda só contas, sessões, passkeys, submissões, votos, correções, reputação, tokens MCP e referências (NIF e identificador de contrato). Os contratos públicos e os fundos europeus não são copiados para essa base. Sem `MONGODB_URI`, o site continua só de leitura.
 
 Documentação: [https://app.apiaberta.pt/docs](https://app.apiaberta.pt/docs)
 
@@ -48,6 +49,11 @@ Variáveis:
 
 - `API_BASE_URL` — URL da API. Por omissão, `https://api.apiaberta.pt`
 - `PORT` — porta do processo Node. Por omissão, `3021`
+- `MONGODB_URI` — ligação à base própria desta aplicação. Sem esta variável, contas e submissões ficam desligadas
+- `MONGODB_DB` — nome da base. Por omissão, `apiaberta-transparencia`
+- `WEBAUTHN_RP_ID` — domínio das passkeys. Em produção, `transparencia.apiaberta.pt`
+- `WEBAUTHN_ORIGIN` — origem esperada. Em produção, `https://transparencia.apiaberta.pt`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — envio do código de confirmação. Sem `SMTP_HOST`, o código é escrito no log
 
 Em desenvolvimento:
 
@@ -74,14 +80,17 @@ pm2 start ecosystem.config.cjs
 
 O nginx deve encaminhar o subdomínio para a porta do processo.
 
+Variáveis novas a definir no servidor antes de ligar a comunidade: `MONGODB_URI`, `MONGODB_DB`, `WEBAUTHN_RP_ID`, `WEBAUTHN_ORIGIN`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`.
+
 ## Contribuir
 
 1. Abre um issue a descrever o problema ou a melhoria.
 2. Cria um ramo a partir de `main`.
 3. Mantém o código em JavaScript, com módulos ES e indentação de 4 espaços.
 4. Não inventes números: cada valor mostrado tem de vir da API.
-5. Nos indicadores, usa linguagem neutra e aponta sempre a fonte oficial.
-6. Corre `npm test`, `npm run lint` e `npm run build` antes do pull request.
+5. Não copies contratos nem fundos para a base desta aplicação.
+6. Nos indicadores, usa linguagem neutra e aponta sempre a fonte oficial.
+7. Corre `npm test`, `npm run lint` e `npm run build` antes do pull request.
 
 ## Licença
 
