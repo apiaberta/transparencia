@@ -57,7 +57,8 @@ Variáveis:
 - `MONGODB_DB` — nome da base. Por omissão, `apiaberta-transparencia`
 - `WEBAUTHN_RP_ID` — domínio das passkeys. Em produção, `transparencia.apiaberta.pt`
 - `WEBAUTHN_ORIGIN` — origem esperada. Em produção, `https://transparencia.apiaberta.pt`
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — envio do código de confirmação. Sem `SMTP_HOST`, o código é escrito no log
+- `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `MAILGUN_REGION`, `MAILGUN_FROM` — envio do código de confirmação pelo Mailgun. Se `MAILGUN_API_KEY` existir, este provider é escolhido automaticamente. `MAILGUN_REGION=eu` usa `https://api.eu.mailgun.net`; `us` usa `https://api.mailgun.net`. Por omissão a região é `eu` e o domínio é `apiaberta.pt`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — alternativa SMTP. Sem Mailgun e sem `SMTP_HOST`, o código é escrito no log
 
 Em desenvolvimento:
 
@@ -84,7 +85,7 @@ pm2 start ecosystem.config.cjs
 
 O nginx deve encaminhar o subdomínio para a porta do processo.
 
-Variáveis novas a definir no servidor antes de ligar a comunidade: `MONGODB_URI`, `MONGODB_DB`, `WEBAUTHN_RP_ID`, `WEBAUTHN_ORIGIN`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`.
+Variáveis novas a definir no servidor antes de ligar a comunidade: `MONGODB_URI`, `MONGODB_DB`, `WEBAUTHN_RP_ID`, `WEBAUTHN_ORIGIN`. Para o email de confirmação: `MAILGUN_API_KEY`, `MAILGUN_DOMAIN=apiaberta.pt`, `MAILGUN_REGION=eu`, `MAILGUN_FROM=Transparência <nao-responder@apiaberta.pt>`. O SMTP continua disponível com `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`.
 
 ## Contribuir
 
