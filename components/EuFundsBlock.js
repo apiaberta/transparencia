@@ -68,16 +68,23 @@ export default function EuFundsBlock({ nif, funds, contracts }) {
                             </tbody>
                         </table>
                     </div>
-                    <ul className="space-y-2">
-                        {(funds.projetos || []).slice(0, 8).map((project) => (
-                            <li key={project.id}>
-                                <Link className="underline" href={project.href}>{project.titulo}</Link>
-                                <span className="muted text-sm"> · {project.fonteLabel} · fundo UE {formatEuro(project.ue)}</span>
-                            </li>
-                        ))}
-                    </ul>
+                    {funds.beneficiary?.projetos ? (
+                        <p className="text-sm">{formatInteger(funds.beneficiary.projetos)} projetos</p>
+                    ) : null}
+                    {funds.projetosIndisponiveis ? (
+                        <p className="text-sm">A lista de projetos deste NIF não veio nesta consulta. Os totais acima são os da API.</p>
+                    ) : (
+                        <ul className="space-y-2">
+                            {(funds.projetos || []).slice(0, 8).map((project) => (
+                                <li key={project.id}>
+                                    <Link className="underline" href={project.href}>{project.titulo}</Link>
+                                    <span className="muted text-sm"> · {project.fonteLabel} · fundo UE {formatEuro(project.ue)}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                     <p className="text-sm">
-                        <Link className="underline" href={`/fundos-eu?nif=${nif}`}>Ver todos os projetos deste NIF</Link>
+                        <Link className="underline" href={`/fundos-eu?nif=${nif}`}>Ver a pesquisa deste NIF</Link>
                     </p>
                     {(funds.fontesOficiais || []).slice(0, 3).map((url) => (
                         <p key={url} className="text-sm">

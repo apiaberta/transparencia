@@ -53,16 +53,39 @@ describe("MCP só de leitura", () => {
 
     it("devolve fundos reais quando a API responde", async () => {
         const handlers = createToolHandlers({
-            async getEuFunds() {
-                return {
-                    available: true,
-                    data: { data: { nif: "501206639", totais: { "prr|prr": { montante_ue: 10 } } } },
-                };
+            async getEuFunds(path) {
+                if (path === "/v1/fundos-eu/beneficiarios") {
+                    return {
+                        available: true,
+                        data: { data: [{ nif: "501206639", totais: { "prr|prr": { montante_ue: 10 } } }], fontes: [] },
+                    };
+                }
+                return { available: false, data: null };
             },
         });
         const result = await handlers.fundos_europeus({ nif: "501206639" });
         assert.equal(result.estado, "disponivel");
         assert.equal(result.dados.data.nif, "501206639");
+    });
+
+    it("usa a lista por NIF quando a ficha completa do beneficiário falha", async () => {
+        const handlers = createToolHandlers({
+            async getEuFunds(path) {
+                if (path === "/v1/fundos-eu/beneficiarios") {
+                    return {
+                        available: true,
+                        data: {
+                            data: [{ nif: "501442600", nome: "IEFP", projetos: 139822, totais: { "prr|prr": { montante_ue: 8 } } }],
+                            fontes: [],
+                        },
+                    };
+                }
+                return { available: false, data: null, status: 500 };
+            },
+        });
+        const result = await handlers.fundos_europeus({ nif: "501442600" });
+        assert.equal(result.estado, "disponivel");
+        assert.equal(result.dados.data.projetos, 139822);
     });
 
     it("pesquisa fundos com filtros e não inventa ranking", async () => {

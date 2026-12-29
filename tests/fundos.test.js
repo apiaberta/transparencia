@@ -8,8 +8,10 @@ import {
     parseProject,
     parseRankingRow,
     parseResumo,
+    pickBeneficiaryRow,
     projectHref,
     rankingDisplayType,
+    shouldSampleFundProjects,
     sumBeneficiaryTotals,
 } from "../lib/fundos.js";
 
@@ -84,6 +86,24 @@ describe("fundos europeus", () => {
         });
         assert.equal(project.href, projectHref("prr:02/C03-i01/2021.P1"));
         assert.match(project.href, /fundos-eu\/projeto\?id=/);
+    });
+
+    it("lê os totais do beneficiário na lista por NIF quando a ficha completa falha", () => {
+        const row = pickBeneficiaryRow({
+            data: [{
+                nif: "501442600",
+                nome: "INSTITUTO DO EMPREGO E FORMAÇÃO PROFISSIONAL, I.P.",
+                projetos: 139822,
+                totais: {
+                    "prr|prr": { fonte: "prr", periodo: "prr", montante_aprovado: 10, montante_ue: 8, montante_pago: 3, participacoes: 1 },
+                },
+            }],
+        }, "501442600");
+        const beneficiary = parseBeneficiary(row);
+        assert.equal(beneficiary.somas.ue, 8);
+        assert.equal(beneficiary.projetos, 139822);
+        assert.equal(shouldSampleFundProjects(139822), false);
+        assert.equal(shouldSampleFundProjects(8), true);
     });
 
     it("escreve o cruzamento com fundos e ajuste direto", () => {

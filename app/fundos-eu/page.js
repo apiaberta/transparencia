@@ -61,7 +61,7 @@ async function FundsResults({ searchParams }) {
                 <h2 className="text-lg font-semibold">
                     {formatInteger(data.beneficiarios.meta.total || 0)} {plural(data.beneficiarios.meta.total || 0, "beneficiário", "beneficiários")}
                 </h2>
-                <p className="muted mb-4 text-sm">Lista da API, ordenada por nome. Os montantes são os deste NIF.</p>
+                <p className="muted mb-4 text-sm">Montantes deste NIF.</p>
                 {data.beneficiarios.unavailable ? <p>Beneficiários indisponíveis nesta consulta.</p> : null}
                 {!data.beneficiarios.unavailable && !data.beneficiarios.items.length ? (
                     <EmptyState title="Sem beneficiários">Não há beneficiários identificados para esta pesquisa.</EmptyState>
@@ -102,9 +102,10 @@ async function FundsResults({ searchParams }) {
             {hasProjectFilter ? (
                 <section className="card p-5">
                     <h2 className="text-lg font-semibold">
-                        {formatInteger(data.projetos.meta.total || 0)} {plural(data.projetos.meta.total || 0, "projeto", "projetos")}
+                        {data.projetos.unavailable
+                            ? "Projetos"
+                            : `${formatInteger(data.projetos.meta.total || 0)} ${plural(data.projetos.meta.total || 0, "projeto", "projetos")}`}
                     </h2>
-                    <p className="muted mb-4 text-sm">Lista da API com os filtros de fonte, programa, concelho ou NIF.</p>
                     {data.projetos.unavailable ? <p>Projetos indisponíveis nesta consulta.</p> : null}
                     <ul className="space-y-3">
                         {data.projetos.items.map((project) => (
