@@ -6,7 +6,7 @@ import { EmptyState, ErrorState, PageSkeleton } from "@/components/States.js";
 import { officialContractUrl } from "@/lib/config.js";
 import { formatDate, formatEuro } from "@/lib/format.js";
 import { buildAuditMission } from "@/lib/mission.js";
-import { loadContract } from "@/lib/queries.js";
+import { loadContractIndicators, loadContractPrimary } from "@/lib/queries.js";
 
 export async function generateMetadata({ params }) {
     const { id } = await params;
@@ -25,11 +25,39 @@ function Field({ label, children }) {
     );
 }
 
+async function ContractSecondary({ contract, lookup }) {
+    let extra;
+    try {
+        extra = await loadContractIndicators(contract);
+    } catch (error) {
+        return <ErrorState title="Os indicadores não carregaram">{error.message}</ErrorState>;
+    }
+
+    const flags = [...extra.indicators, ...(extra.recurring ? [extra.recurring] : [])];
+    const mission = buildAuditMission({ contract, lookup, indicators: flags });
+
+    return (
+        <>
+            <section className="card p-5">
+                <h2 className="mb-3 text-lg font-semibold">Indicadores</h2>
+                <IndicatorList flags={flags} contractId={contract.id} />
+            </section>
+            <section className="card p-5">
+                <h2 className="text-lg font-semibold">Auditar com IA</h2>
+                <p className="muted mt-2 mb-4 text-sm">
+                    Copia a missão e cola-a na IA que usas. Este portal não envia nada para nenhum modelo. A submissão de resultados fica para uma fase seguinte.
+                </p>
+                <CopyMission text={mission} />
+            </section>
+        </>
+    );
+}
+
 async function ContractContent({ params }) {
     const { id } = await params;
     let data;
     try {
-        data = await loadContract(id);
+        data = await loadContractPrimary(id);
     } catch (error) {
         return <ErrorState>{error.message}</ErrorState>;
     }
@@ -43,8 +71,6 @@ async function ContractContent({ params }) {
     }
 
     const { contract, lookup } = data;
-    const flags = [...data.indicators, ...(data.recurring ? [data.recurring] : [])];
-    const mission = buildAuditMission({ contract, lookup, indicators: flags });
 
     return (
         <div className="space-y-6">
@@ -88,17 +114,16 @@ async function ContractContent({ params }) {
                 </Field>
                 <Field label="CPV">{lookup?.primaryCpv || "—"}</Field>
             </dl>
-            <section className="card p-5">
-                <h2 className="mb-3 text-lg font-semibold">Indicadores</h2>
-                <IndicatorList flags={flags} contractId={contract.id} />
-            </section>
-            <section className="card p-5">
-                <h2 className="text-lg font-semibold">Auditar com IA</h2>
-                <p className="muted mt-2 mb-4 text-sm">
-                    Copia a missão e cola-a na IA que usas. Este portal não envia nada para nenhum modelo. A submissão de resultados fica para uma fase seguinte.
-                </p>
-                <CopyMission text={mission} />
-            </section>
+            <Suspense
+                fallback={(
+                    <section className="card p-5" aria-busy="true">
+                        <h2 className="text-lg font-semibold">Indicadores</h2>
+                        <p className="muted mt-2 text-sm">A calcular os indicadores com os contratos desta entidade…</p>
+                    </section>
+                )}
+            >
+                <ContractSecondary contract={contract} lookup={lookup} />
+            </Suspense>
         </div>
     );
 }

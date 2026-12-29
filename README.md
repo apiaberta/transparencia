@@ -41,12 +41,12 @@ npm run build
 npm start
 ```
 
-O servidor fica em `http://localhost:3000`, ou na porta definida em `PORT`.
+O servidor fica em `http://localhost:3021`, ou na porta definida em `PORT`.
 
 Variáveis:
 
 - `API_BASE_URL` — URL da API. Por omissão, `https://api.apiaberta.pt`
-- `PORT` — porta do processo Node
+- `PORT` — porta do processo Node. Por omissão, `3021`
 
 Em desenvolvimento:
 
