@@ -12,3 +12,4 @@ description: Verifica se um ajuste direto ou uma consulta prévia fica logo abai
 3. A lista local não diz se o contrato é de bens, serviços ou empreitada. Diz isso na resposta.
 4. O limiar legal mede-se pelo preço estimado; o portal só tem o preço contratual.
 5. Um valor perto do limite não prova fracionamento. Pede a ficha oficial e a fundamentação.
+6. Se a pessoa quiser registar o sinal, usa `submeter_analise` com token pessoal e o URL oficial do BASE.

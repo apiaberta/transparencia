@@ -9,6 +9,8 @@ const LINKS = [
     { href: "/pesquisa", label: "Pesquisa" },
     { href: "/metodologia", label: "Metodologia" },
     { href: "/dados-abertos", label: "Dados abertos" },
+    { href: "/contribuicoes", label: "Contribuições" },
+    { href: "/entrar", label: "Entrar" },
 ];
 
 export default function SiteHeader() {
