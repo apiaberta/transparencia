@@ -12,6 +12,7 @@ describe("MCP só de leitura", () => {
             "sinais_de_risco",
             "missoes",
             "fundos_europeus",
+            "pesquisar_fundos",
             "fontes",
             "submeter_analise",
             "submeter_ligacao",
@@ -48,5 +49,34 @@ describe("MCP só de leitura", () => {
         const result = await handlers.fundos_europeus({ nif: "501206639" });
         assert.equal(result.estado, "indisponivel");
         assert.equal(result.dados, undefined);
+    });
+
+    it("devolve fundos reais quando a API responde", async () => {
+        const handlers = createToolHandlers({
+            async getEuFunds() {
+                return {
+                    available: true,
+                    data: { data: { nif: "501206639", totais: { "prr|prr": { montante_ue: 10 } } } },
+                };
+            },
+        });
+        const result = await handlers.fundos_europeus({ nif: "501206639" });
+        assert.equal(result.estado, "disponivel");
+        assert.equal(result.dados.data.nif, "501206639");
+    });
+
+    it("pesquisa fundos com filtros e não inventa ranking", async () => {
+        const handlers = createToolHandlers({
+            async getEuFunds(path) {
+                if (path.includes("beneficiarios")) {
+                    return { available: true, data: { data: [{ nif: "500697370", nome: "PETROGAL, S.A." }], meta: { total: 1 } } };
+                }
+                return { available: true, data: { data: [{ id: "prr:1", titulo: "CRECHE" }], meta: { total: 1 } } };
+            },
+        });
+        const result = await handlers.pesquisar_fundos({ nome: "Petrogal", limite: 5 });
+        assert.equal(result.estado, "disponivel");
+        assert.equal(result.beneficiarios.data[0].nif, "500697370");
+        assert.match(result.nota, /não tem ranking/);
     });
 });

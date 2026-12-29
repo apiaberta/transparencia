@@ -39,7 +39,7 @@ async function EntityContent({ params, searchParams }) {
         );
     }
 
-    if (!data.found) {
+    if (!data.found && !funds?.available) {
         return (
             <EmptyState title="Sem contratos como entidade">
                 A API não devolveu contratos em que o NIF {nif} seja a entidade adjudicante. Pode ser só um adjudicatário:{" "}
@@ -48,6 +48,19 @@ async function EntityContent({ params, searchParams }) {
                 </a>
                 .
             </EmptyState>
+        );
+    }
+
+    if (!data.found && funds?.available) {
+        return (
+            <div className="space-y-6">
+                <header>
+                    <p className="muted text-sm">Beneficiário · NIF {nif}</p>
+                    <h1 className="text-3xl font-black tracking-tight">{funds.beneficiary.nome}</h1>
+                </header>
+                <p className="coverage">Este NIF não aparece como entidade adjudicante nos contratos carregados. Os fundos europeus abaixo vêm das listas oficiais.</p>
+                <EuFundsBlock nif={nif} funds={funds} contracts={data} />
+            </div>
         );
     }
 
@@ -109,7 +122,7 @@ async function EntityContent({ params, searchParams }) {
                     </div>
                 </div>
             </section>
-            <EuFundsBlock nif={nif} funds={funds} />
+            <EuFundsBlock nif={nif} funds={funds} contracts={data} />
             <section className="card p-5">
                 <h2 className="mb-3 text-lg font-semibold">Indicadores</h2>
                 <IndicatorList flags={flags} />

@@ -23,7 +23,7 @@ export default function AiPage() {
                 <h2 className="text-lg font-semibold">Servidor MCP</h2>
                 <p>Streamable HTTP:</p>
                 <p><a className="underline" href="/mcp">{SITE_URL}/mcp</a></p>
-                <p className="muted text-sm">Leitura: pesquisar_entidades, ficha_entidade, contratos, ligacoes, sinais_de_risco, missoes, fundos_europeus, fontes.</p>
+                <p className="muted text-sm">Leitura: pesquisar_entidades, ficha_entidade, contratos, ligacoes, sinais_de_risco, missoes, fundos_europeus, pesquisar_fundos, fontes.</p>
                 <p className="muted text-sm">Escrita com token: submeter_analise, submeter_ligacao, votar, listar_minhas_submissoes. Um voto negativo exige justificação com pelo menos 50 caracteres.</p>
             </section>
             <section className="card space-y-2 p-5">
