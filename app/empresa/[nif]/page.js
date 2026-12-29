@@ -5,8 +5,9 @@ import EuFundsBlock from "@/components/EuFundsBlock.js";
 import IndicatorList from "@/components/IndicatorList.js";
 import Pager from "@/components/Pager.js";
 import RankList from "@/components/RankList.js";
-import { CoverageNote, EmptyState, ErrorState, PageSkeleton } from "@/components/States.js";
-import { formatEuro, formatInteger, formatPercent, plural } from "@/lib/format.js";
+import InfoTip from "@/components/InfoTip.js";
+import { EmptyState, ErrorState, PageSkeleton } from "@/components/States.js";
+import { formatEuroShort, formatInteger, formatPercent, plural } from "@/lib/format.js";
 import { loadCompany, loadEuFundsBlock } from "@/lib/queries.js";
 
 export async function generateMetadata({ params }) {
@@ -54,7 +55,7 @@ async function CompanyContent({ params, searchParams }) {
                     <p className="muted text-sm">Beneficiário · NIF {nif}</p>
                     <h1 className="text-3xl font-black tracking-tight">{funds.beneficiary.nome}</h1>
                 </header>
-                <p className="coverage">Este NIF não aparece como adjudicatário nos contratos carregados. Os fundos europeus abaixo vêm das listas oficiais.</p>
+                <p className="muted text-sm">Sem contratos como adjudicatário.<InfoTip text="Os fundos abaixo vêm das listas oficiais." /></p>
                 <EuFundsBlock nif={nif} funds={funds} contracts={data} />
             </div>
         );
@@ -66,11 +67,11 @@ async function CompanyContent({ params, searchParams }) {
                 <p className="muted text-sm">Adjudicatário · NIF {data.nif}</p>
                 <h1 className="text-3xl font-black tracking-tight">{data.name}</h1>
             </header>
-            <CoverageNote>{data.coverageNote}</CoverageNote>
+            <p className="muted text-sm">Contratos desta ficha<InfoTip text={data.coverageNote} /></p>
             <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="card p-4">
                     <dt className="muted text-sm">Total recebido</dt>
-                    <dd className="mt-1 text-3xl font-black">{formatEuro(data.spend)}</dd>
+                    <dd className="mt-1 text-3xl font-black">{formatEuroShort(data.spend)}</dd>
                 </div>
                 <div className="card p-4">
                     <dt className="muted text-sm">Contratos</dt>
@@ -86,8 +87,7 @@ async function CompanyContent({ params, searchParams }) {
                 </div>
             </dl>
             <section className="card p-5">
-                <h2 className="text-lg font-semibold">Evolução</h2>
-                <p className="muted mb-4 text-sm">Valor recebido por mês, nos contratos analisados.</p>
+                <h2 className="text-lg font-semibold">Como evoluiu o que recebeu?</h2>
                 <TimelineChart points={data.timeline} />
             </section>
             <section className="card p-5">

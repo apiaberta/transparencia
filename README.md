@@ -34,10 +34,15 @@ Endpoints usados:
 - `GET /v1/fundos-eu/beneficiarios/:nif`
 - `GET /v1/fundos-eu/projetos?nif=&fonte=&programa=&concelho=`
 - `GET /v1/fundos-eu/projetos/:id`
+- `GET /v1/fundos-eu/agregados/resumo`
+- `GET /v1/fundos-eu/agregados/ranking?por=beneficiario&tipo=&limit=`
+- `GET /v1/fundos-eu/agregados/regioes?nivel=nuts2|concelho`
+- `GET /v1/fundos-eu/agregados/programas`
+- `GET /v1/fundos-eu/agregados/serie?granularidade=ano`
 
 O Observatório usa estes agregados para o universo completo: valor, entidades, fornecedores, série, rankings e distritos. Se o endpoint falhar ou ainda não tiver dados, a página recua para a janela recente e diz essa cobertura. As fichas de NIF pedem os contratos desse NIF e os fundos europeus desse NIF.
 
-A API de fundos ainda não devolve montantes nacionais por fonte, rankings de beneficiários por valor, nem totais por região ou concelho. O portal mostra as contagens e os montantes que existem, e não inventa o resto.
+A página de fundos europeus usa os agregados pré-calculados: montantes aprovado, fundo UE e pago, ranking, regiões, programas e série. A ficha de um NIF lê os totais em `GET /v1/fundos-eu/beneficiarios?nif=`. A ficha completa `GET /v1/fundos-eu/beneficiarios/:nif` falha nos maiores beneficiários, por isso o portal não depende dela para mostrar os montantes. A cache no servidor é curta. Os contratos e os fundos não são copiados para a base desta aplicação.
 
 A base MongoDB desta aplicação guarda só contas, sessões, passkeys, submissões, votos, correções, reputação, tokens MCP e referências (NIF e identificador de contrato). Os contratos públicos e os fundos europeus não são copiados para essa base. Sem `MONGODB_URI`, o site continua só de leitura.
 

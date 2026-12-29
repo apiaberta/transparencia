@@ -99,7 +99,7 @@ export default function MethodologyPage() {
                     Os fundos vêm das listas oficiais de PT2020, REACT-EU, MAR 2020, PT2030 e PRR, através de `/v1/fundos-eu`. Um sinal de cruzamento descreve um facto a verificar: por exemplo, um NIF com fundo europeu elevado e vários ajustes diretos da mesma entidade na janela recente.
                 </p>
                 <p className="muted">
-                    A API ainda não soma os montantes nacionais por fonte, não ordena beneficiários por valor e não agrega por região. O concelho aparece sobretudo no PRR. A entidade gestora do apoio não vem identificada; quando cruzamos um beneficiário com contratos, usamos o NIF da entidade adjudicante e dizemos esse limite.
+                    Os totais nacionais vêm de `/v1/fundos-eu/agregados`. A API classifica como empresa um NIF válido começado por 5; alguns institutos públicos, como o IEFP, aparecem assim e o portal não os mostra como empresa. O concelho aparece sobretudo no PRR. A entidade gestora do apoio não vem identificada; quando cruzamos um beneficiário com contratos, usamos o NIF da entidade adjudicante e dizemos esse limite.
                 </p>
             </section>
 

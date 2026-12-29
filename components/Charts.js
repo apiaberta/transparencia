@@ -1,4 +1,4 @@
-import { formatEuro, formatInteger, formatMonthLabel } from "@/lib/format.js";
+import { formatEuroShort, formatInteger, formatMonthLabel } from "@/lib/format.js";
 
 export function MonthlyChart({ points }) {
     const data = points || [];
@@ -59,7 +59,7 @@ export function MonthlyChart({ points }) {
     );
 }
 
-export function CountBars({ rows, labelKey, valueKey = "contracts" }) {
+export function CountBars({ rows, labelKey, valueKey = "contracts", money = false }) {
     if (!rows?.length) {
         return <p className="muted">Sem contagens para mostrar.</p>;
     }
@@ -73,7 +73,7 @@ export function CountBars({ rows, labelKey, valueKey = "contracts" }) {
                     <li key={String(row[labelKey])}>
                         <div className="mb-1 flex justify-between gap-3 text-sm">
                             <span>{row[labelKey]}</span>
-                            <span className="muted">{formatInteger(value)}</span>
+                            <span className="muted">{money ? formatEuroShort(value) : formatInteger(value)}</span>
                         </div>
                         <div className="bar" aria-hidden="true">
                             <span style={{ width: `${width}%` }} />

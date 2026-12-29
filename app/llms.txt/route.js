@@ -19,7 +19,7 @@ export async function GET() {
         "## MCP",
         `- ${SITE_URL}/mcp`,
         "- Leitura: pesquisar_entidades, ficha_entidade, contratos, ligacoes, sinais_de_risco, missoes, fundos_europeus, pesquisar_fundos, fontes",
-        "- Fundos: /v1/fundos-eu/stats, /beneficiarios, /projetos. Os montantes nacionais por fonte, os rankings e os totais por região ainda não existem.",
+        "- Fundos: /v1/fundos-eu/stats, /beneficiarios, /projetos, /agregados/resumo, /ranking, /regioes, /programas, /serie.",
         "- Escrita com token pessoal: submeter_analise, submeter_ligacao, votar, listar_minhas_submissoes",
         "",
         "## Skills",

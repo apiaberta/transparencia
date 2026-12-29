@@ -51,7 +51,8 @@ export default function OpenDataPage() {
                     <li>
                         Os fundos europeus estão em{" "}
                         <code>https://api.apiaberta.pt/v1/fundos-eu/stats</code>,{" "}
-                        <code>/beneficiarios</code> e <code>/projetos</code>.
+                        <code>/beneficiarios</code>, <code>/projetos</code> e{" "}
+                        <code>/agregados/resumo</code>.
                     </li>
                 </ol>
             </section>

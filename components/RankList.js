@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { formatEuro, formatInteger, plural } from "@/lib/format.js";
+import { formatEuroShort, formatInteger, plural } from "@/lib/format.js";
 
-export default function RankList({ items, role, empty }) {
+export default function RankList({ items, role, empty, countLabel }) {
     if (!items?.length) {
         return <p className="muted">{empty}</p>;
     }
@@ -11,11 +11,11 @@ export default function RankList({ items, role, empty }) {
     return (
         <ol className="space-y-3">
             {items.map((item, index) => {
-                const href = item.nif
+                const href = item.href || (item.nif
                     ? role === "entity"
                         ? `/entidade/${item.nif}`
                         : `/empresa/${item.nif}`
-                    : null;
+                    : null);
                 const width = Math.max(6, Math.round((item.value / max) * 100));
                 return (
                     <li key={item.key || item.nif || item.name}>
@@ -34,9 +34,9 @@ export default function RankList({ items, role, empty }) {
                                 )}
                             </div>
                             <div className="shrink-0 text-right text-sm">
-                                <div className="font-semibold">{formatEuro(item.value)}</div>
+                                <div className="font-semibold">{formatEuroShort(item.value)}</div>
                                 <div className="muted text-xs">
-                                    {formatInteger(item.count)} {plural(item.count, "contrato", "contratos")}
+                                    {formatInteger(item.count)} {countLabel || plural(item.count, "contrato", "contratos")}
                                 </div>
                             </div>
                         </div>
