@@ -1,0 +1,38 @@
+"use client";
+
+import { useState } from "react";
+
+export default function CopyMission({ text }) {
+    const [copied, setCopied] = useState(false);
+
+    async function copy() {
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2000);
+        } catch {
+            setCopied(false);
+        }
+    }
+
+    return (
+        <div className="space-y-3">
+            <label className="block text-sm font-medium" htmlFor="missao-ia">
+                Missão pronta a copiar
+            </label>
+            <textarea
+                id="missao-ia"
+                readOnly
+                value={text}
+                rows={16}
+                className="field min-h-64 font-mono text-xs leading-5"
+            />
+            <div className="flex flex-wrap items-center gap-3">
+                <button type="button" className="btn btn-primary" onClick={copy}>
+                    {copied ? "Missão copiada" : "Copiar missão"}
+                </button>
+                <p className="muted text-sm">Submissão de resultados em breve.</p>
+            </div>
+        </div>
+    );
+}
