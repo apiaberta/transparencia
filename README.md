@@ -23,8 +23,12 @@ Endpoints usados:
 - `GET /v1/base/contracts`
 - `GET /v1/base/contracts/search`
 - `GET /v1/base/contracts/lookup/:id`
+- `GET /v1/base/aggregations/overview`
+- `GET /v1/base/aggregations/timeline?granularity=month|day`
+- `GET /v1/base/aggregations/rankings?by=entity|supplier&limit=`
+- `GET /v1/base/aggregations/districts` (`level=municipality` quando há distrito)
 
-Não há endpoints de agregação de valor, rankings ou séries mensais do universo completo. Os totais nacionais usam os filtros de ano, distrito e tipo. Os valores, rankings e a evolução mensal da página inicial usam uma amostra dos contratos mais recentes, com o período indicado no ecrã. As fichas de NIF pedem os contratos desse NIF. O bloco de fundos europeus mostra «Em breve» enquanto `/v1/fundos-eu` não responder.
+O Observatório usa estes agregados para o universo completo: valor, entidades, fornecedores, série, rankings e distritos. Se o endpoint falhar ou ainda não tiver dados, a página recua para a janela recente e diz essa cobertura. As fichas de NIF pedem os contratos desse NIF. O bloco de fundos europeus mostra «Em breve» enquanto `/v1/fundos-eu` não responder.
 
 A base MongoDB desta aplicação guarda só contas, sessões, passkeys, submissões, votos, correções, reputação, tokens MCP e referências (NIF e identificador de contrato). Os contratos públicos e os fundos europeus não são copiados para essa base. Sem `MONGODB_URI`, o site continua só de leitura.
 
