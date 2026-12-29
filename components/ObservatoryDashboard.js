@@ -58,6 +58,10 @@ export default function ObservatoryDashboard({ filters }) {
         );
     }
 
+    if (payload.mode === "universe" && payload.dashboard?.universe) {
+        return <UniverseView filters={filters} dashboard={payload.dashboard} />;
+    }
+
     const universe = payload.universe;
     const districts = payload.districts;
     const sample = payload.sample;
@@ -112,6 +116,9 @@ export default function ObservatoryDashboard({ filters }) {
                 <Unavailable error={districts?.error} />
             )}
 
+            {payload.fallback ? (
+                <p className="coverage">Os agregados do universo ainda não estão disponíveis. Os números abaixo vêm da janela recente, com a cobertura indicada.</p>
+            ) : null}
             {sample?.ok && summary ? (
                 <section className="space-y-4">
                     <p className="coverage">
@@ -182,6 +189,105 @@ export default function ObservatoryDashboard({ filters }) {
             ) : (
                 <Unavailable error={sample?.error} />
             )}
+        </div>
+    );
+}
+
+function UniverseView({ filters, dashboard }) {
+    const universe = dashboard.universe;
+    const sample = dashboard.sample;
+    return (
+        <div className="space-y-6">
+            <p className="coverage">
+                {universe.coverage}
+                {universe.lastSync ? ` Última sincronização: ${formatDateTime(universe.lastSync)}.` : ""}
+            </p>
+            <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="card p-4">
+                    <dt className="muted text-sm">Contratos</dt>
+                    <dd className="kpi mt-2">{formatInteger(universe.contracts)}</dd>
+                    <p className="muted mt-2 text-xs">Universo do filtro atual</p>
+                </div>
+                <div className="card p-4">
+                    <dt className="muted text-sm">Valor total</dt>
+                    <dd className="kpi mt-2">{formatEuro(universe.value)}</dd>
+                </div>
+                <div className="card p-4">
+                    <dt className="muted text-sm">Entidades</dt>
+                    <dd className="kpi mt-2">{formatInteger(universe.entities)}</dd>
+                </div>
+                <div className="card p-4">
+                    <dt className="muted text-sm">Fornecedores</dt>
+                    <dd className="kpi mt-2">{formatInteger(universe.suppliers)}</dd>
+                </div>
+            </dl>
+            <p className="muted text-sm">Ajuste direto: {formatPercent(universe.ajusteShare * 100)} ({formatInteger(universe.ajusteCount)} contratos).</p>
+            <div className="card p-4">
+                <h2 className="text-base font-semibold">Contratos por ano</h2>
+                <CountBars rows={universe.yearSeries} labelKey="year" />
+            </div>
+            {universe.timelineReady ? (
+                <div className="card p-4">
+                    <h2 className="text-base font-semibold">
+                        {universe.timelineGrain === "day" ? "Evolução diária do universo" : "Evolução mensal do universo"}
+                    </h2>
+                    <p className="muted mb-3 text-sm">Barras azuis: número de contratos. Barras douradas: valor contratual.</p>
+                    <MonthlyChart points={universe.timeline} />
+                </div>
+            ) : (
+                <Unavailable error="série temporal indisponível" />
+            )}
+            <div className="card p-4">
+                <h2 className="text-base font-semibold">Procedimentos no universo</h2>
+                <CountBars rows={universe.procedures} labelKey="type" />
+            </div>
+            {universe.placesReady ? (
+                <div className="card p-4">
+                    <h2 className="text-base font-semibold">
+                        {universe.placeLevel === "municipality" ? `Concelhos em ${filters.district}` : `Contratos por distrito em ${filters.year}`}
+                    </h2>
+                    <CountBars rows={universe.places} labelKey="district" />
+                </div>
+            ) : (
+                <Unavailable error="distritos indisponíveis" />
+            )}
+            {universe.rankingsReady ? (
+                <div className="grid gap-4 lg:grid-cols-2">
+                    <div className="card p-4">
+                        <h2 className="mb-3 text-base font-semibold">Top entidades no universo</h2>
+                        <RankList items={universe.topEntities} role="entity" empty="Sem entidades neste filtro." />
+                    </div>
+                    <div className="card p-4">
+                        <h2 className="mb-3 text-base font-semibold">Top fornecedores no universo</h2>
+                        <RankList items={universe.topSuppliers} role="company" empty="Sem fornecedores neste filtro." />
+                    </div>
+                </div>
+            ) : (
+                <Unavailable error="rankings indisponíveis" />
+            )}
+            {sample ? (
+                <div className="card p-4">
+                    <h2 className="text-base font-semibold">Sinais de risco na janela recente</h2>
+                    <p className="muted mb-3 text-sm">
+                        Os sinais continuam a ser calculados nos {formatInteger(sample.count)} contratos mais recentes, de {formatDate(sample.period.from)} a {formatDate(sample.period.to)}. Um sinal não é uma acusação.
+                    </p>
+                    {sample.anomalies.length ? (
+                        <ul className="space-y-3">
+                            {sample.anomalies.map((item) => (
+                                <li key={item.id} className="border-b border-line pb-3">
+                                    <span className="badge">{item.kind}</span>
+                                    <div className="mt-1 font-medium">
+                                        <Link href={item.href} className="hover:underline">{item.title}</Link>
+                                    </div>
+                                    <p className="muted text-sm">{item.detail}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className="muted">Nenhum sinal da fase 1 apareceu nesta janela.</p>
+                    )}
+                </div>
+            ) : null}
         </div>
     );
 }
