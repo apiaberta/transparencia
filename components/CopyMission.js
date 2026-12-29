@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function CopyMission({ text }) {
+export default function CopyMission({ text, id = "missao-ia" }) {
     const [copied, setCopied] = useState(false);
 
     async function copy() {
@@ -17,11 +17,11 @@ export default function CopyMission({ text }) {
 
     return (
         <div className="space-y-3">
-            <label className="block text-sm font-medium" htmlFor="missao-ia">
+            <label className="block text-sm font-medium" htmlFor={id}>
                 Missão pronta a copiar
             </label>
             <textarea
-                id="missao-ia"
+                id={id}
                 readOnly
                 value={text}
                 rows={16}
@@ -31,7 +31,7 @@ export default function CopyMission({ text }) {
                 <button type="button" className="btn btn-primary" onClick={copy}>
                     {copied ? "Missão copiada" : "Copiar missão"}
                 </button>
-                <p className="muted text-sm">Submissão de resultados em breve.</p>
+                <p className="muted text-sm">Submeter análise: em breve (contas com email + passkey).</p>
             </div>
         </div>
     );

@@ -9,14 +9,14 @@ export default function TimelineChart({ points }) {
 
     return (
         <div>
-            <div className="flex h-40 items-end gap-1" role="img" aria-label="Valor dos contratos por mês">
+            <div className="flex h-40 items-end gap-px overflow-x-auto" role="img" aria-label="Valor dos contratos por mês">
                 {points.map((point) => {
                     const height = Math.max(6, Math.round((point.value / max) * 152));
                     return (
-                        <div key={point.month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end">
+                        <div key={point.month} className="flex h-full min-w-[3px] flex-1 flex-col items-center justify-end">
                             <div
-                                className="w-full rounded-t bg-primary"
-                                style={{ height: `${height}px` }}
+                                className="w-full rounded-t"
+                                style={{ height: `${height}px`, background: "var(--accent-2)" }}
                                 title={`${formatMonthLabel(point.month)}: ${formatEuro(point.value)}`}
                             />
                         </div>
