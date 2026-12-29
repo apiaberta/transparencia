@@ -94,6 +94,16 @@ export default function MethodologyPage() {
             </section>
 
             <section className="card space-y-3 p-5">
+                <h2 className="text-xl font-semibold">Cruzamento com fundos europeus</h2>
+                <p>
+                    Os fundos vêm das listas oficiais de PT2020, REACT-EU, MAR 2020, PT2030 e PRR, através de `/v1/fundos-eu`. Um sinal de cruzamento descreve um facto a verificar: por exemplo, um NIF com fundo europeu elevado e vários ajustes diretos da mesma entidade na janela recente.
+                </p>
+                <p className="muted">
+                    A API ainda não soma os montantes nacionais por fonte, não ordena beneficiários por valor e não agrega por região. O concelho aparece sobretudo no PRR. A entidade gestora do apoio não vem identificada; quando cruzamos um beneficiário com contratos, usamos o NIF da entidade adjudicante e dizemos esse limite.
+                </p>
+            </section>
+
+            <section className="card space-y-3 p-5">
                 <h2 className="text-xl font-semibold">Indicadores em breve</h2>
                 <ul className="list-disc space-y-2 pl-5">
                     <li>

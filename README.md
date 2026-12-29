@@ -5,8 +5,9 @@ Observatório e auditoria de contratos públicos portugueses. O site cruza entid
 ## O que já faz
 
 - Observatório com KPIs, filtros de ano, distrito e procedimento, evolução, rankings e sinais da janela recente
+- Fundos europeus em destaque: totais por fonte, pesquisa por empresa ou NIF, lista e ficha de projeto
 - Pesquisa por nome de entidade, empresa ou NIF
-- Ficha de entidade adjudicante e ficha de empresa, com cruzamento de contratos, concentração e fundos europeus
+- Ficha de entidade adjudicante e ficha de empresa, com cruzamento de contratos, concentração e fundos europeus reais
 - Ficha de contrato, com link para o BASE
 - Auditoria: missões geradas a partir de sinais reais, com texto pronto a copiar para uma IA
 - Contas com email confirmado e passkey, submissões, votos, correções, reputação e moderação
@@ -27,8 +28,16 @@ Endpoints usados:
 - `GET /v1/base/aggregations/timeline?granularity=month|day`
 - `GET /v1/base/aggregations/rankings?by=entity|supplier&limit=`
 - `GET /v1/base/aggregations/districts` (`level=municipality` quando há distrito)
+- `GET /v1/fundos-eu/stats`
+- `GET /v1/fundos-eu/fontes`
+- `GET /v1/fundos-eu/beneficiarios?nif=&nome=&fonte=&periodo=&tipo=`
+- `GET /v1/fundos-eu/beneficiarios/:nif`
+- `GET /v1/fundos-eu/projetos?nif=&fonte=&programa=&concelho=`
+- `GET /v1/fundos-eu/projetos/:id`
 
-O Observatório usa estes agregados para o universo completo: valor, entidades, fornecedores, série, rankings e distritos. Se o endpoint falhar ou ainda não tiver dados, a página recua para a janela recente e diz essa cobertura. As fichas de NIF pedem os contratos desse NIF. O bloco de fundos europeus mostra «Em breve» enquanto `/v1/fundos-eu` não responder.
+O Observatório usa estes agregados para o universo completo: valor, entidades, fornecedores, série, rankings e distritos. Se o endpoint falhar ou ainda não tiver dados, a página recua para a janela recente e diz essa cobertura. As fichas de NIF pedem os contratos desse NIF e os fundos europeus desse NIF.
+
+A API de fundos ainda não devolve montantes nacionais por fonte, rankings de beneficiários por valor, nem totais por região ou concelho. O portal mostra as contagens e os montantes que existem, e não inventa o resto.
 
 A base MongoDB desta aplicação guarda só contas, sessões, passkeys, submissões, votos, correções, reputação, tokens MCP e referências (NIF e identificador de contrato). Os contratos públicos e os fundos europeus não são copiados para essa base. Sem `MONGODB_URI`, o site continua só de leitura.
 

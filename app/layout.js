@@ -24,7 +24,7 @@ export const metadata = {
         default: `${SITE_NAME} · Observatório dos contratos públicos`,
         template: `%s · ${SITE_NAME}`,
     },
-    description: "Dashboard dos contratos públicos portugueses: quem gasta, quem recebe, por que procedimento e com que sinais de risco.",
+        description: "Dashboard dos contratos públicos e dos fundos europeus em Portugal: quem gasta, quem recebe e que cruzamentos merecem verificação.",
     openGraph: {
         type: "website",
         locale: "pt_PT",

@@ -48,6 +48,11 @@ export default function OpenDataPage() {
                         Para a ficha oficial de um contrato, usa{" "}
                         <code>https://api.apiaberta.pt/v1/base/contracts/lookup/ID</code> ou o link do BASE em cada página deste portal.
                     </li>
+                    <li>
+                        Os fundos europeus estão em{" "}
+                        <code>https://api.apiaberta.pt/v1/fundos-eu/stats</code>,{" "}
+                        <code>/beneficiarios</code> e <code>/projetos</code>.
+                    </li>
                 </ol>
             </section>
 

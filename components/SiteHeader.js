@@ -4,6 +4,7 @@ import ThemeToggle from "./ThemeToggle.js";
 
 const LINKS = [
     { href: "/", label: "Observatório" },
+    { href: "/fundos-eu", label: "Fundos europeus" },
     { href: "/auditoria", label: "Auditoria" },
     { href: "/para-ias", label: "Para IAs" },
     { href: "/pesquisa", label: "Pesquisa" },

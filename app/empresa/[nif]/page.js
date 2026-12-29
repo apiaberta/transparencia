@@ -35,7 +35,7 @@ async function CompanyContent({ params, searchParams }) {
         return <EmptyState title="NIF inválido">O endereço precisa de um NIF com 9 dígitos.</EmptyState>;
     }
 
-    if (!data.found) {
+    if (!data.found && !funds?.available) {
         return (
             <EmptyState title="Sem contratos como adjudicatário">
                 A API não devolveu contratos em que o NIF {nif} seja o adjudicatário. Pode ser uma entidade pública:{" "}
@@ -44,6 +44,19 @@ async function CompanyContent({ params, searchParams }) {
                 </a>
                 .
             </EmptyState>
+        );
+    }
+
+    if (!data.found && funds?.available) {
+        return (
+            <div className="space-y-6">
+                <header>
+                    <p className="muted text-sm">Beneficiário · NIF {nif}</p>
+                    <h1 className="text-3xl font-black tracking-tight">{funds.beneficiary.nome}</h1>
+                </header>
+                <p className="coverage">Este NIF não aparece como adjudicatário nos contratos carregados. Os fundos europeus abaixo vêm das listas oficiais.</p>
+                <EuFundsBlock nif={nif} funds={funds} contracts={data} />
+            </div>
         );
     }
 
@@ -83,7 +96,7 @@ async function CompanyContent({ params, searchParams }) {
                     <RankList items={data.buyers} role="entity" empty="Sem entidades." />
                 </div>
             </section>
-            <EuFundsBlock nif={nif} funds={funds} />
+            <EuFundsBlock nif={nif} funds={funds} contracts={data} />
             <section className="card p-5">
                 <h2 className="mb-3 text-lg font-semibold">Indicadores</h2>
                 <IndicatorList flags={data.concentration} />
