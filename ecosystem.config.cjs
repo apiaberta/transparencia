@@ -9,7 +9,7 @@ module.exports = {
             exec_mode: "fork",
             env: {
                 NODE_ENV: "production",
-                PORT: 3000,
+                PORT: 3021,
                 API_BASE_URL: "https://api.apiaberta.pt",
             },
         },
