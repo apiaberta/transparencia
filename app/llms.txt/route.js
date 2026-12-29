@@ -1,0 +1,28 @@
+import { SITE_NAME, SITE_URL } from "@/lib/config.js";
+
+export async function GET() {
+    const body = [
+        `# ${SITE_NAME}`,
+        "",
+        "Observatório e auditoria de contratos públicos portugueses.",
+        "Os números vêm da API Aberta. Um sinal de risco não é uma acusação.",
+        "",
+        "## Páginas",
+        `- ${SITE_URL}/`,
+        `- ${SITE_URL}/auditoria`,
+        `- ${SITE_URL}/para-ias`,
+        `- ${SITE_URL}/metodologia`,
+        "",
+        "## MCP",
+        `- ${SITE_URL}/mcp`,
+        "- Ferramentas: pesquisar_entidades, ficha_entidade, contratos, ligacoes, sinais_de_risco, missoes, fundos_europeus, fontes",
+        "",
+        "## Skills",
+        `- ${SITE_URL}/skills/auditar-contrato`,
+        `- ${SITE_URL}/skills/descobrir-ligacoes`,
+        `- ${SITE_URL}/skills/verificar-limiares-ccp`,
+        `- ${SITE_URL}/skills/cruzar-fundos-e-contratos`,
+        "",
+    ].join("\n");
+    return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

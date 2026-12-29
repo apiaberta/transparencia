@@ -1,19 +1,18 @@
 # Transparência
 
-Portal aberto para ver, com fontes oficiais, para onde vai o dinheiro público em Portugal. Esta é a fase 1: um protótipo só de leitura, centrado nos contratos públicos do Portal BASE.
-
-O site mostra quem gasta, quem recebe, quanto e por que procedimento. Os indicadores de risco descrevem factos e ligam à ficha oficial. Não são acusações.
+Observatório e auditoria de contratos públicos portugueses. O site cruza entidades, fornecedores e procedimentos com fontes oficiais. Um sinal de risco descreve um facto a verificar. Não é uma acusação.
 
 ## O que já faz
 
+- Observatório com KPIs, filtros de ano, distrito e procedimento, evolução, rankings e sinais da janela recente
 - Pesquisa por nome de entidade, empresa ou NIF
-- Ficha de entidade adjudicante
-- Ficha de empresa adjudicatária
-- Ficha de contrato, com link para o BASE e uma missão pronta a copiar para auditar com IA
-- Página de metodologia, com a regra e os limites de cada indicador
-- Página de dados abertos, com ligação à documentação da API
+- Ficha de entidade adjudicante e ficha de empresa, com cruzamento de contratos, concentração e fundos europeus
+- Ficha de contrato, com link para o BASE
+- Auditoria: missões geradas a partir de sinais reais, com texto pronto a copiar para uma IA
+- Página Para IAs, `/llms.txt`, skills em `/skills` e servidor MCP só de leitura em `/mcp`
+- Página de metodologia e página de dados abertos
 
-A submissão de resultados de auditoria fica para uma fase seguinte.
+A submissão de análises, contas e votos fica para a fase seguinte.
 
 ## Dados
 
@@ -26,7 +25,7 @@ Endpoints usados:
 - `GET /v1/base/contracts/search`
 - `GET /v1/base/contracts/lookup/:id`
 
-Não há endpoints de agregação. Os totais nacionais de 2026 usam os filtros de ano e de tipo. Os rankings da página inicial usam uma amostra dos contratos mais recentes, com o período indicado no ecrã. As fichas de NIF pedem os contratos desse NIF. Nada é escrito numa base de dados.
+Não há endpoints de agregação de valor, rankings ou séries mensais do universo completo. Os totais nacionais usam os filtros de ano, distrito e tipo. Os valores, rankings e a evolução mensal da página inicial usam uma amostra dos contratos mais recentes, com o período indicado no ecrã. As fichas de NIF pedem os contratos desse NIF. O bloco de fundos europeus mostra «Em breve» enquanto `/v1/fundos-eu` não responder. Nada é escrito numa base de dados. Os contratos não são copiados para esta aplicação.
 
 Documentação: [https://app.apiaberta.pt/docs](https://app.apiaberta.pt/docs)
 

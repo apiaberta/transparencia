@@ -1,40 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle.js";
 
 const LINKS = [
-    { href: "/", label: "Início" },
+    { href: "/", label: "Observatório" },
+    { href: "/auditoria", label: "Auditoria" },
+    { href: "/para-ias", label: "Para IAs" },
     { href: "/pesquisa", label: "Pesquisa" },
     { href: "/metodologia", label: "Metodologia" },
     { href: "/dados-abertos", label: "Dados abertos" },
 ];
 
-export default function SiteHeader({ current }) {
+export default function SiteHeader() {
     return (
-        <header className="border-b border-white/10 bg-ink text-white">
+        <header className="site-header">
             <div className="shell flex flex-wrap items-center justify-between gap-4 py-4">
                 <Link href="/" className="flex items-center gap-3 no-underline">
-                    <Image src="/favicon.svg" alt="" width={32} height={32} />
-                    <span className="leading-tight">
+                    <Image src="/logo.svg" alt="" width={36} height={36} />
+                    <span>
                         <span className="block text-sm font-semibold tracking-tight">Transparência</span>
-                        <span className="block text-xs text-white/70">API Aberta</span>
+                        <span className="muted block text-xs">Observatório</span>
                     </span>
                 </Link>
-                <nav aria-label="Principal" className="flex flex-wrap gap-1">
-                    {LINKS.map((link) => {
-                        const active = current === link.href;
-                        return (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                aria-current={active ? "page" : undefined}
-                                className={`rounded-lg px-3 py-2 text-sm no-underline ${
-                                    active ? "bg-white/12 text-white" : "text-white/80 hover:bg-white/8 hover:text-white"
-                                }`}
-                            >
-                                {link.label}
-                            </Link>
-                        );
-                    })}
+                <nav aria-label="Principal" className="flex flex-wrap items-center gap-1">
+                    {LINKS.map((link) => (
+                        <Link key={link.href} href={link.href} className="nav-link">
+                            {link.label}
+                        </Link>
+                    ))}
+                    <ThemeToggle />
                 </nav>
             </div>
         </header>

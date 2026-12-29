@@ -1,12 +1,13 @@
 import { Suspense } from "react";
+import TimelineChart from "@/components/TimelineChart.js";
 import ContractTable from "@/components/ContractTable.js";
+import EuFundsBlock from "@/components/EuFundsBlock.js";
 import IndicatorList from "@/components/IndicatorList.js";
 import Pager from "@/components/Pager.js";
 import RankList from "@/components/RankList.js";
-import TimelineChart from "@/components/TimelineChart.js";
 import { CoverageNote, EmptyState, ErrorState, PageSkeleton } from "@/components/States.js";
 import { formatEuro, formatInteger, formatPercent, plural } from "@/lib/format.js";
-import { loadCompany } from "@/lib/queries.js";
+import { loadCompany, loadEuFundsBlock } from "@/lib/queries.js";
 
 export async function generateMetadata({ params }) {
     const { nif } = await params;
@@ -22,8 +23,10 @@ async function CompanyContent({ params, searchParams }) {
     const page = Number(Array.isArray(query.page) ? query.page[0] : query.page) || 1;
 
     let data;
+    let funds;
     try {
         data = await loadCompany(nif, page);
+        funds = await loadEuFundsBlock(nif);
     } catch (error) {
         return <ErrorState>{error.message}</ErrorState>;
     }
@@ -80,6 +83,7 @@ async function CompanyContent({ params, searchParams }) {
                     <RankList items={data.buyers} role="entity" empty="Sem entidades." />
                 </div>
             </section>
+            <EuFundsBlock nif={nif} funds={funds} />
             <section className="card p-5">
                 <h2 className="mb-3 text-lg font-semibold">Indicadores</h2>
                 <IndicatorList flags={data.concentration} />
