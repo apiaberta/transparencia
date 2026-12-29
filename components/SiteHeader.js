@@ -22,7 +22,7 @@ export default function SiteHeader() {
                     <Image src="/logo.svg" alt="" width={36} height={36} />
                     <span>
                         <span className="block text-sm font-semibold tracking-tight">Transparência</span>
-                        <span className="muted block text-xs">Observatório</span>
+                        <span className="muted block text-xs">Contratos e fundos</span>
                     </span>
                 </Link>
                 <nav aria-label="Principal" className="flex flex-wrap items-center gap-1">

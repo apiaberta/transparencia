@@ -135,9 +135,18 @@ a { color: inherit; }
 
 .kpi {
     font-family: var(--font-display), Newsreader, serif;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    line-height: 1;
+    font-size: clamp(1.45rem, 4.2vw, 2.4rem);
+    line-height: 1.05;
     letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+.info-tip {
+    display: inline-flex;
+    margin-left: 6px;
+    color: var(--muted);
+    cursor: help;
+    font-size: 0.9rem;
 }
 
 .chart-box { width: 100%; height: 280px; }

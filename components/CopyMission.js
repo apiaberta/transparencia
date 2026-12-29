@@ -17,23 +17,11 @@ export default function CopyMission({ text, id = "missao-ia" }) {
     }
 
     return (
-        <div className="space-y-3">
-            <label className="block text-sm font-medium" htmlFor={id}>
-                Missão pronta a copiar
-            </label>
-            <textarea
-                id={id}
-                readOnly
-                value={text}
-                rows={16}
-                className="field min-h-64 font-mono text-xs leading-5"
-            />
-            <div className="flex flex-wrap items-center gap-3">
-                <button type="button" className="btn btn-primary" onClick={copy}>
-                    {copied ? "Missão copiada" : "Copiar missão"}
-                </button>
-                <Link className="text-sm underline" href="/contribuicoes">Submeter análise</Link>
-            </div>
+        <div className="flex flex-wrap items-center gap-3">
+            <button type="button" className="btn btn-primary" onClick={copy} id={id}>
+                {copied ? "Copiada" : "Copiar missão"}
+            </button>
+            <Link className="text-sm underline" href="/contribuicoes">Submeter</Link>
         </div>
     );
 }

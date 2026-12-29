@@ -32,10 +32,11 @@ async function FundsResults({ searchParams }) {
     const nif = extractNifFromQuery(filters.q) || (filters.nif || null);
     const query = { ...filters, nif: nif || "", q: nif ? "" : filters.q };
     const hasSearch = Boolean(query.q || query.nif || query.fonte || query.programa || query.concelho);
+    const rankingTipo = filters.tipo === "empresa" || filters.tipo === "organismo-publico" ? filters.tipo : "";
     const hasProjectFilter = Boolean(query.nif || query.fonte || query.programa || query.concelho);
 
     if (!hasSearch) {
-        return <EuFundsDashboard />;
+        return <EuFundsDashboard tipo={rankingTipo} />;
     }
 
     let data;
@@ -135,14 +136,10 @@ export default function FundsPage({ searchParams }) {
     return (
         <>
             <section className="hero">
-                <div className="shell grid gap-4 py-10">
-                    <p className="text-sm text-white/70">Fundos europeus</p>
-                    <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl" style={{ fontFamily: "var(--font-display), Newsreader, serif" }}>
-                        Para onde vão os fundos europeus em Portugal?
+                <div className="shell py-8">
+                    <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl" style={{ fontFamily: "var(--font-display), Newsreader, serif" }}>
+                        Para onde vão os fundos europeus em Portugal
                     </h1>
-                    <p className="max-w-2xl text-white/80">
-                        PT2020, REACT-EU, MAR 2020, PT2030 e PRR. Cada número diz a fonte. Os montantes nacionais por fonte ainda não vêm agregados na API.
-                    </p>
                 </div>
             </section>
             <div className="shell space-y-6 py-8">

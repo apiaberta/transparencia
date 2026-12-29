@@ -6,7 +6,10 @@ import {
     parseBeneficiary,
     parseFundsStats,
     parseProject,
+    parseRankingRow,
+    parseResumo,
     projectHref,
+    rankingDisplayType,
     sumBeneficiaryTotals,
 } from "../lib/fundos.js";
 
@@ -24,6 +27,36 @@ describe("fundos europeus", () => {
         assert.equal(stats.projetos, 627682);
         assert.equal(stats.porFonte[0].label, "PRR");
         assert.equal(stats.montantesDisponiveis, false);
+    });
+
+    it("soma o resumo agregado por fonte sem inventar totais", () => {
+        const resumo = parseResumo({
+            totais: { montante_aprovado: 30, montante_ue: 20, montante_pago: 10, projetos: 3 },
+            data: [
+                { fonte: "prr", montante_aprovado: 20, montante_ue: 15, montante_pago: 8, projetos: 2, beneficiarios: 2 },
+                { fonte: "pt2020", montante_aprovado: 10, montante_ue: 5, montante_pago: 2, projetos: 1, beneficiarios: 1 },
+            ],
+        });
+        assert.equal(resumo.projetos, 3);
+        assert.equal(resumo.porFonte[0].label, "Portugal 2020");
+        assert.equal(resumo.ue, 20);
+    });
+
+    it("não mostra o IEFP como empresa quando a API o classifica mal", () => {
+        const row = parseRankingRow({
+            nif: "501442600",
+            nome: "INSTITUTO DO EMPREGO E FORMAÇÃO PROFISSIONAL, I.P.",
+            tipo: "empresa",
+            montante_aprovado: 3442720051.72,
+        });
+        assert.equal(rankingDisplayType({
+            nif: "501442600",
+            nome: "INSTITUTO DO EMPREGO E FORMAÇÃO PROFISSIONAL, I.P.",
+            tipo: "empresa",
+        }).mismatch, true);
+        assert.equal(row.tipoLabel, null);
+        assert.equal(row.tipoMismatch, true);
+        assert.equal(row.href, "/entidade/501442600");
     });
 
     it("soma os montantes reais de um beneficiário e descodifica o nome", () => {
@@ -64,6 +97,7 @@ describe("fundos europeus", () => {
         assert.match(text, /fundo europeu/);
         assert.match(text, /contratos públicos/);
         assert.match(text, /ajuste direto/);
+        assert.match(text, /M€|€/);
     });
 });
 
