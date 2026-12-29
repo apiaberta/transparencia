@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+    decodeHtmlEntities,
     extractNifFromQuery,
     isNif,
     parseContract,
@@ -63,5 +64,29 @@ describe("NIF e campos", () => {
     it("extrai um NIF da pesquisa", () => {
         assert.equal(extractNifFromQuery("501206639"), "501206639");
         assert.equal(extractNifFromQuery("Município de Mourão"), null);
+    });
+
+    it("descodifica entidades HTML em nomes e descrições da API", () => {
+        assert.equal(decodeHtmlEntities("Construções J.J.R. &amp; Filhos S.A."), "Construções J.J.R. & Filhos S.A.");
+        assert.equal(decodeHtmlEntities("diz &quot;olá&quot; e &#39;adeus&#39;"), "diz \"olá\" e 'adeus'");
+        assert.equal(decodeHtmlEntities("a &lt; b &gt; c"), "a < b > c");
+        assert.equal(decodeHtmlEntities("Henrique Costa &amp;amp; Filhos, Lda."), "Henrique Costa & Filhos, Lda.");
+        assert.equal(decodeHtmlEntities("traço &#x2013; fim"), "traço – fim");
+
+        const party = parseParty("502197714 - Construções J.J.R. &amp; Filhos S.A.");
+        assert.equal(party.name, "Construções J.J.R. & Filhos S.A.");
+
+        const contract = parseContract({
+            id: "14716280",
+            description: "Reparação &amp; manutenção",
+            contractingEntity: "501206639 - Município de Mourão",
+            awarded: "502197714 - Construções J.J.R. &amp; Filhos S.A.",
+            value: 1000,
+            date: "2026-01-01",
+            type: "Concurso público",
+            local: "Portugal, Évora, Mourão",
+        });
+        assert.equal(contract.description, "Reparação & manutenção");
+        assert.equal(contract.awarded.name, "Construções J.J.R. & Filhos S.A.");
     });
 });
